@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>週間実績・着地管理ツール</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif;font-size:13px;color:#1a1a1a;background:#fff;padding:16px;}
+  h1{font-size:15px;font-weight:500;margin-bottom:12px;color:#1a1a1a;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+  .card{background:#f5f5f3;border-radius:8px;padding:10px 12px;}
+  .cl{font-size:10px;color:#888;margin-bottom:2px;}
+  .cv{font-size:17px;font-weight:500;color:#1a1a1a;}
+  .cv span{font-size:11px;font-weight:400;}
+  .cs{font-size:10px;margin-top:1px;color:#888;}
+  .sl{font-size:11px;font-weight:500;color:#888;margin:10px 0 4px;}
+  .tw{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;min-width:460px;}
+  th{font-size:10px;font-weight:500;color:#888;text-align:center;padding:5px 3px;border-bottom:1px solid #e8e8e6;white-space:nowrap;}
+  th.l{text-align:left;min-width:72px;}
+  td{padding:3px 2px;border-bottom:1px solid #e8e8e6;text-align:center;font-size:11px;color:#1a1a1a;}
+  td.rl{text-align:left;font-size:11px;white-space:nowrap;padding-right:6px;line-height:1.4;}
+  td.rl .sub{font-size:10px;color:#aaa;font-weight:400;}
+  td input{width:52px;background:transparent;border:none;outline:none;font-size:11px;color:#1a1a1a;text-align:right;padding:0 1px;font-family:inherit;}
+  td input:focus{background:#f5f5f3;border-radius:3px;}
+  tr.J td{background:#fff;}
+  tr.Z td{background:#f9f9f7;}
+  tr.Z td input{color:#666;}
+  tr.D td{font-size:10px;color:#bbb;}
+  tr.SP td{height:6px;border:none;background:transparent;}
+  .pos{color:#1a8a5c;}
+  .neg{color:#c0392b;}
+  .btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  button{background:transparent;border:1px solid #ccc;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:inherit;color:#1a1a1a;}
+  button:hover{background:#f5f5f3;}
+</style>
+</head>
+<body>
+<h1>週間実績・着地管理ツール</h1>
+
+<div class="cards">
+  <div class="card">
+    <div class="cl">週計 粗利</div>
+    <div class="cv" id="c-gr">0<span>万円</span></div>
+    <div class="cs" id="c-gr-d">着地：— ／ 差：—</div>
+  </div>
+  <div class="card">
+    <div class="cl">週計 SB総販</div>
+    <div class="cv" id="c-sb">0<span>台</span></div>
+    <div class="cs" id="c-sb-d">着地：— ／ 差：—</div>
+  </div>
+  <div class="card">
+    <div class="cl">週計 おまかせ安心</div>
+    <div class="cv" id="c-om">0<span>台</span></div>
+    <div class="cs" id="c-om-d">着地：— ／ 差：—</div>
+  </div>
+</div>
+
+<div class="sl">日別入力（実績 / 着地）</div>
+<div class="tw">
+  <table>
+    <thead>
+      <tr>
+        <th class="l"></th>
+        <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>週計</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 粗利 -->
+      <tr class="J">
+        <td class="rl">粗利 実績<br><span class="sub">万円</span></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="gr" data-i="0" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="gr" data-i="1" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="gr" data-i="2" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="gr" data-i="3" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="gr" data-i="4" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="gr" data-i="5" oninput="oi(this)"/></td>
+        <td id="t-gr" style="font-weight:500;">0</td>
+      </tr>
+      <tr class="Z">
+        <td class="rl" style="color:#888;">粗利 着地<br><span class="sub">万円</span></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="zgr" data-i="0" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="zgr" data-i="1" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="zgr" data-i="2" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="zgr" data-i="3" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="zgr" data-i="4" oninput="oi(this)"/></td>
+        <td><input type="number" step="0.1" placeholder="0" data-t="zgr" data-i="5" oninput="oi(this)"/></td>
+        <td id="zt-gr" style="color:#888;">0</td>
+      </tr>
+      <tr class="D">
+        <td class="rl" style="font-weight:400;color:#bbb;font-size:10px;">差（実−着）</td>
+        <td id="d-gr-0">—</td><td id="d-gr-1">—</td><td id="d-gr-2">—</td>
+        <td id="d-gr-3">—</td><td id="d-gr-4">—</td><td id="d-gr-5">—</td>
+        <td id="d-gr-w">—</td>
+      </tr>
+      <tr class="SP"><td colspan="8"></td></tr>
+
+      <!-- SB総販 -->
+      <tr class="J">
+        <td class="rl">SB総販 実績<br><span class="sub">台</span></td>
+        <td><input type="number" step="1" placeholder="0" data-t="sb" data-i="0" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="sb" data-i="1" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="sb" data-i="2" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="sb" data-i="3" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="sb" data-i="4" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="sb" data-i="5" oninput="oi(this)"/></td>
+        <td id="t-sb" style="font-weight:500;">0</td>
+      </tr>
+      <tr class="Z">
+        <td class="rl" style="color:#888;">SB総販 着地<br><span class="sub">台</span></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zsb" data-i="0" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zsb" data-i="1" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zsb" data-i="2" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zsb" data-i="3" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zsb" data-i="4" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zsb" data-i="5" oninput="oi(this)"/></td>
+        <td id="zt-sb" style="color:#888;">0</td>
+      </tr>
+      <tr class="D">
+        <td class="rl" style="font-weight:400;color:#bbb;font-size:10px;">差（実−着）</td>
+        <td id="d-sb-0">—</td><td id="d-sb-1">—</td><td id="d-sb-2">—</td>
+        <td id="d-sb-3">—</td><td id="d-sb-4">—</td><td id="d-sb-5">—</td>
+        <td id="d-sb-w">—</td>
+      </tr>
+      <tr class="SP"><td colspan="8"></td></tr>
+
+      <!-- おまかせ安心 -->
+      <tr class="J">
+        <td class="rl">おまかせ 実績<br><span class="sub">台</span></td>
+        <td><input type="number" step="1" placeholder="0" data-t="om" data-i="0" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="om" data-i="1" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="om" data-i="2" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="om" data-i="3" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="om" data-i="4" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="om" data-i="5" oninput="oi(this)"/></td>
+        <td id="t-om" style="font-weight:500;">0</td>
+      </tr>
+      <tr class="Z">
+        <td class="rl" style="color:#888;">おまかせ 着地<br><span class="sub">台</span></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zom" data-i="0" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zom" data-i="1" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zom" data-i="2" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zom" data-i="3" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zom" data-i="4" oninput="oi(this)"/></td>
+        <td><input type="number" step="1" placeholder="0" data-t="zom" data-i="5" oninput="oi(this)"/></td>
+        <td id="zt-om" style="color:#888;">0</td>
+      </tr>
+      <tr class="D">
+        <td class="rl" style="font-weight:400;color:#bbb;font-size:10px;">差（実−着）</td>
+        <td id="d-om-0">—</td><td id="d-om-1">—</td><td id="d-om-2">—</td>
+        <td id="d-om-3">—</td><td id="d-om-4">—</td><td id="d-om-5">—</td>
+        <td id="d-om-w">—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="btn-row">
+  <button onclick="clearAll()">クリア</button>
+  <button onclick="fillSample()">サンプル入力</button>
+</div>
+
+<script>
+const D={gr:new Array(6).fill(0),zgr:new Array(6).fill(0),sb:new Array(6).fill(0),zsb:new Array(6).fill(0),om:new Array(6).fill(0),zom:new Array(6).fill(0)};
+function sum(a){return a.reduce((x,y)=>x+y,0);}
+function f1(v){return parseFloat(v.toFixed(1));}
+function oi(el){D[el.dataset.t][parseInt(el.dataset.i)]=parseFloat(el.value)||0;recalc();}
+function dt(r,z){if(z===0&&r===0)return'—';const d=r-z,ii=Number.isInteger(r)&&Number.isInteger(z);return(d>=0?'+':'')+( ii?d.toFixed(0):d.toFixed(1));}
+function dc(r,z){if(z===0&&r===0)return'';return r-z>=0?'pos':'neg';}
+function recalc(){
+  ['gr','sb','om'].forEach(k=>{
+    const zk='z'+k,fl=k==='gr',t=sum(D[k]),zt=sum(D[zk]),u=fl?'万円':'台';
+    for(let i=0;i<6;i++){const e=document.getElementById('d-'+k+'-'+i);if(e){e.textContent=dt(D[k][i],D[zk][i]);e.className=dc(D[k][i],D[zk][i]);}}
+    document.getElementById('t-'+k).textContent=fl?f1(t):t;
+    document.getElementById('zt-'+k).textContent=fl?f1(zt):zt;
+    const dw=document.getElementById('d-'+k+'-w');dw.textContent=dt(t,zt);dw.className=dc(t,zt);
+    const diff=t-zt,sign=diff>=0?'+':'',ds=fl?diff.toFixed(1):diff.toFixed(0);
+    const cd=document.getElementById('c-'+k+'-d');
+    cd.textContent='着地：'+(fl?f1(zt):zt)+u+' ／ 差：'+sign+ds;
+    cd.style.color=diff>=0?'#1a8a5c':'#c0392b';
+    document.getElementById('c-'+k).innerHTML=(fl?f1(t):t)+'<span>'+u+'</span>';
+  });
+}
+function si(){document.querySelectorAll('input[data-t]').forEach(e=>{e.value=D[e.dataset.t][parseInt(e.dataset.i)]||'';});}
+function clearAll(){Object.keys(D).forEach(k=>{D[k]=new Array(6).fill(0);});si();recalc();}
+function fillSample(){
+  D.gr=[12.5,8.0,15.0,10.5,18.0,22.0];D.zgr=[15.0,10.0,14.0,12.0,20.0,20.0];
+  D.sb=[3,2,4,3,5,6];D.zsb=[4,3,4,4,5,5];
+  D.om=[2,1,3,2,4,3];D.zom=[2,2,3,3,4,4];
+  si();recalc();
+}
+recalc();
+</script>
+</body>
+</html>
